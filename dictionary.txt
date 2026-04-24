@@ -36,3 +36,9 @@ dockercompose
 imgproxy
 filesize
 GPCS
+isready
+shivammathur
+mbstring
+pixelandtonic
+thasmo
+numstat
