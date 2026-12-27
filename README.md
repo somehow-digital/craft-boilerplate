@@ -107,6 +107,8 @@ Data and files are copied once, when the preview is created. The source keeps ru
 
 Everything outside of Coolify, such as an S3 bucket, is shared with the source environment.
 
+Redis and the queue application are optional. Without them, leave `REDIS_HOSTNAME` unset and set `CRAFT_RUN_QUEUE_AUTOMATICALLY=true`. Craft then uses files for cache and sessions, and runs jobs from the database during control panel and site requests.
+
 **configure github**
 
 Create the GitHub environment `preview` and allow only the branch `main`. The Coolify token has to cover the whole team, since a token limited to a project cannot import the backup of another database.
