@@ -36,12 +36,16 @@ return [
 			return Craft::createObject($config);
 		},
 		'cache' => function () {
+			if (!App::env('REDIS_HOSTNAME')) {
+				return Craft::createObject(App::cacheConfig());
+			}
+
 			return Craft::createObject([
 				'class' => yii\redis\Cache::class,
 				'defaultDuration' => Craft::$app->config->general->cacheDuration,
 				'redis' => [
 					'class' => yii\redis\Connection::class,
-					'hostname' => App::env('REDIS_HOSTNAME') ?: 'localhost',
+					'hostname' => App::env('REDIS_HOSTNAME'),
 					'port' => App::env('REDIS_PORT') ?: 6379,
 					'password' => App::env('REDIS_PASSWORD') ?: null,
 					'database' => 0,
@@ -51,11 +55,15 @@ return [
 		'session' => function () {
 			$config = craft\helpers\App::sessionConfig();
 
+			if (!App::env('REDIS_HOSTNAME')) {
+				return Craft::createObject($config);
+			}
+
 			$config['class'] = yii\redis\Session::class;
 
 			$config['redis'] = [
 				'class' => yii\redis\Connection::class,
-				'hostname' => App::env('REDIS_HOSTNAME') ?: 'localhost',
+				'hostname' => App::env('REDIS_HOSTNAME'),
 				'port' => App::env('REDIS_PORT') ?: 6379,
 				'password' => App::env('REDIS_PASSWORD') ?: null,
 				'database' => 1,
@@ -64,13 +72,17 @@ return [
 			return Craft::createObject($config);
 		},
 		'queue' => function () {
+			if (!App::env('REDIS_HOSTNAME')) {
+				return Craft::createObject(craft\queue\Queue::class);
+			}
+
 			return Craft::createObject([
 				'class' => craft\queue\Queue::class,
 				'proxyQueue' => [
 					'class' => yii\queue\redis\Queue::class,
 					'redis' => [
 						'class' => yii\redis\Connection::class,
-						'hostname' => App::env('REDIS_HOSTNAME') ?: 'localhost',
+						'hostname' => App::env('REDIS_HOSTNAME'),
 						'port' => App::env('REDIS_PORT') ?: 6379,
 						'password' => App::env('REDIS_PASSWORD') ?: null,
 						'database' => 2,
