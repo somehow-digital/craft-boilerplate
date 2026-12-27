@@ -14,13 +14,11 @@ const origin = /https?:\/\/(.+)?(\.ddev\.site)(?::\d+)?$/;
 
 export default defineConfig(({ command }) => {
 	return {
-		publicDir: false,
+		publicDir: 'assets/public/',
 		build: {
 			target: 'esnext',
 			manifest: true,
 			outDir: 'web/assets/',
-			// UnoCSS writes the fonts here before Vite would empty the directory.
-			emptyOutDir: false,
 			sourcemap: command === 'serve',
 			modulePreload: {
 				polyfill: false,
