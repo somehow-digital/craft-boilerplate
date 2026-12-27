@@ -213,9 +213,10 @@ clone_application() {
 
 	variables=$(api GET "applications/$uuid/envs" |
 		jq --argjson replacements "$replacements" --arg environment "$source_environment" "$replace"'
-			{data: [.[] | select((.is_preview | not) and .value) | .value as $old
-				| {key, value: (if $old == $environment then "preview" else $old | replace end)} | select(.value != $old)]}')
-	[[ $(jq '.data | length' <<<"$variables") == 0 ]] || api PATCH "applications/$uuid/envs/bulk" "$variables" >/dev/null
+			{data: ([.[] | select((.is_preview | not) and .value) | .value as $old
+				| {key, value: (if $old == $environment then "preview" else $old | replace end)} | select(.value != $old)]
+				+ [{key: "CRAFT_DISABLED_PLUGINS", value: "imgproxy"}])}')
+	api PATCH "applications/$uuid/envs/bulk" "$variables" >/dev/null
 
 	# This workflow deploys, so Coolify must not deploy on its own, nor stay on a pinned commit.
 	# Labels that Coolify does not manage would keep routing the domains of the source.
