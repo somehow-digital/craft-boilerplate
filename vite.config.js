@@ -19,6 +19,8 @@ export default defineConfig(({ command }) => {
 			target: 'esnext',
 			manifest: true,
 			outDir: 'web/assets/',
+			// UnoCSS writes the fonts here before Vite would empty the directory.
+			emptyOutDir: false,
 			sourcemap: command === 'serve',
 			modulePreload: {
 				polyfill: false,
