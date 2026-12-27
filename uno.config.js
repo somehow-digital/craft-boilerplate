@@ -24,8 +24,8 @@ export default defineConfig({
 			provider: 'fontshare',
 			processors: createLocalFontProcessor({
 				cacheDir: 'node_modules/.cache/unocss/fonts/',
-				fontAssetsDir: 'web/assets/fonts/',
-				fontServeBaseUrl: '/assets/fonts',
+				fontAssetsDir: 'web/fonts/',
+				fontServeBaseUrl: '/fonts',
 			}),
 		}),
 	],
