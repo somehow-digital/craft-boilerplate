@@ -1,0 +1,4 @@
+services:
+    imgproxy:
+        environment:
+            IMGPROXY_MAX_SRC_RESOLUTION: 100
