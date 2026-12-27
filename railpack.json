@@ -3,8 +3,7 @@
 	"steps": {
 		"extensions": {
 			"commands": [
-				"install-php-extensions bcmath exif gd imagick intl pcntl pdo_pgsql zip",
-				"echo memory_limit=512M > /usr/local/etc/php/conf.d/site.ini"
+				"install-php-extensions bcmath exif gd imagick intl pcntl pdo_pgsql zip"
 			]
 		}
 	},
