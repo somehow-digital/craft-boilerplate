@@ -34,3 +34,5 @@ mariadbs
 mongodbs
 dockercompose
 imgproxy
+filesize
+GPCS
