@@ -1,5 +1,14 @@
 {
 	"$schema": "https://schema.railpack.com",
+	"deploy": {
+		"inputs": [
+			{
+				"step": "build",
+				"include": ["."],
+				"exclude": ["node_modules"]
+			}
+		]
+	},
 	"steps": {
 		"extensions": {
 			"commands": [
