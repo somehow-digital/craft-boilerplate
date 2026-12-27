@@ -99,29 +99,6 @@ ddev vp build
 ddev logs --follow
 ```
 
-## Previews
-
-Pull requests from branches of this repository get their own clone of a Coolify environment, `stage` by default. All its applications and databases are cloned, and its domains, database hosts and passwords are replaced in the variables. PostgreSQL, MySQL and MariaDB need a backup schedule. Redis starts empty.
-
-Data and files are copied once, when the preview is created. The source keeps running. Later pushes keep the data. The preview is removed when the pull request closes. Pull requests by bots are skipped.
-
-Everything outside of Coolify, such as an S3 bucket, is shared with the source environment.
+## Redis
 
 Redis and the queue application are optional. Without them, leave `REDIS_HOSTNAME` unset and set `CRAFT_RUN_QUEUE_AUTOMATICALLY=true`. Craft then uses files for cache and sessions, and runs jobs from the database during control panel and site requests.
-
-**configure github**
-
-Create the GitHub environment `preview` and allow only the branch `main`. The Coolify token has to cover the whole team, since a token limited to a project cannot import the backup of another database.
-
-Name the resources `<project>-<environment>-<service>`, e.g. `craft-stage-queue`. The clone is then called `craft-preview-1-queue`.
-
-GitHub blocks `pull_request_target` in public repositories by default. Add an Actions policy that allows this event for `.github/workflows/preview.yaml`.
-
-```bash
-gh secret set COOLIFY_TOKEN --env preview # read, read:sensitive, write, deploy, delete
-gh variable set COOLIFY_URL
-gh variable set COOLIFY_PROJECT_UUID
-gh variable set COOLIFY_DESTINATION_UUID # network of the previews
-gh variable set PREVIEW_DOMAIN # app.stage.example.com becomes app-preview-1.<domain>
-gh variable set COOLIFY_SOURCE_ENVIRONMENT # optional, default: stage
-```
