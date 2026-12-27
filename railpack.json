@@ -23,6 +23,7 @@
 		".github",
 		".husky",
 		".upsun",
+		"services",
 		"stubs",
 		".editorconfig",
 		".env*",

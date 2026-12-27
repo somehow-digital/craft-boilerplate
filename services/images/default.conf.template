@@ -1,0 +1,30 @@
+proxy_cache_path /var/cache/nginx/images levels=1:2 keys_zone=images:10m max_size=5g inactive=30d use_temp_path=off;
+
+server {
+	listen 80;
+
+	# Resolve at runtime, because the address changes with every deployment.
+	resolver 127.0.0.11 valid=10s;
+	set $origin "${IMGPROXY_ORIGIN}";
+
+	location = /health {
+		access_log off;
+		return 200;
+	}
+
+	location / {
+		proxy_pass $origin;
+		proxy_connect_timeout 5s;
+
+		proxy_cache images;
+		proxy_cache_key $request_uri;
+		proxy_cache_valid 404 1m;
+		proxy_cache_lock on;
+		proxy_cache_lock_age 30s;
+		proxy_cache_lock_timeout 30s;
+		proxy_cache_background_update on;
+		proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+
+		add_header X-Cache-Status $upstream_cache_status always;
+	}
+}

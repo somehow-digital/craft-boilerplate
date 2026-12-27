@@ -99,6 +99,21 @@ ddev vp build
 ddev logs --follow
 ```
 
+## Image Cache
+
+`services/images/` is an nginx server that caches the images of imgproxy. It takes over the public domain of imgproxy, which only stays reachable inside the network.
+
+Create a Coolify application per environment with these settings:
+
+- Build pack: Dockerfile
+- Base directory: `/services/images`
+- Port: `80`, health check: `/health`
+- Watch paths: `services/images/**`
+- Volume: `/var/cache/nginx/images`
+- Variable: `IMGPROXY_ORIGIN`, e.g. `http://craft-stage-imgproxy:8080`, using a network alias of the imgproxy application
+
+The response header `X-Cache-Status` shows whether an image came from the cache.
+
 ## Previews
 
 Pull requests from branches of this repository get their own clone of a Coolify environment, `stage` by default. All its applications and databases are cloned, and its domains, database hosts and passwords are replaced in the variables. PostgreSQL, MySQL and MariaDB need a backup schedule. Redis starts empty.
