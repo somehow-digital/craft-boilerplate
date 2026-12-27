@@ -7,5 +7,29 @@
 				"echo memory_limit=512M > /usr/local/etc/php/conf.d/site.ini"
 			]
 		}
-	}
+	},
+	"exclude": [
+		".claude",
+		".ddev",
+		".git",
+		".github",
+		".husky",
+		".upsun",
+		"stubs",
+		".editorconfig",
+		".env*",
+		".environment",
+		".gitattributes",
+		".twig-cs-fixer.php",
+		"*.md",
+		"CODEOWNERS",
+		"commitlint.config.js",
+		"cspell.config.js",
+		"dictionary.txt",
+		"ecs.php",
+		"eslint.config.js",
+		"knip.config.js",
+		"phpstan.neon",
+		"renovate.json"
+	]
 }
