@@ -33,3 +33,4 @@ mysqls
 mariadbs
 mongodbs
 dockercompose
+imgproxy

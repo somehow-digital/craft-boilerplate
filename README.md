@@ -107,6 +107,8 @@ Data and files are copied once, when the preview is created. The source keeps ru
 
 Everything outside of Coolify, such as an S3 bucket, is shared with the source environment.
 
+The imgproxy plugin is disabled in previews, so Craft generates the image transforms. This requires `CRAFT_ENVIRONMENT` to match the name of the source environment, e.g. `stage`, which becomes `preview` in the clone.
+
 **configure github**
 
 Create the GitHub environment `preview` and allow only the branch `main`. The Coolify token has to cover the whole team, since a token limited to a project cannot import the backup of another database.

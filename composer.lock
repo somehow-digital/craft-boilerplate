@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7c40f385b645ae2a47563a961bd6020a",
+    "content-hash": "c76bb35c203870c58a421b4017a23f45",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -5955,6 +5955,71 @@
             "published-time": "2020-12-15T21:34:21+00:00"
         },
         {
+            "name": "somehow-digital/craft-imgproxy",
+            "version": "v1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/somehow-digital/craft-imgproxy.git",
+                "reference": "5d380d2eebe2e0a6147419ed42ef0e1ed56ec3dc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/somehow-digital/craft-imgproxy/zipball/5d380d2eebe2e0a6147419ed42ef0e1ed56ec3dc",
+                "reference": "5d380d2eebe2e0a6147419ed42ef0e1ed56ec3dc",
+                "shasum": ""
+            },
+            "require": {
+                "craftcms/cms": "^5.8.0",
+                "php": "^8.2",
+                "somehow-digital/imgproxy": "^1.0.0"
+            },
+            "require-dev": {
+                "craftcms/phpstan": "dev-main",
+                "pestphp/pest": "^3.0 || ^4.0",
+                "phpstan/phpstan": "^2.1",
+                "roave/security-advisories": "dev-latest",
+                "symplify/easy-coding-standard": "^13.0"
+            },
+            "type": "craft-plugin",
+            "extra": {
+                "name": "imgproxy",
+                "handle": "imgproxy"
+            },
+            "autoload": {
+                "psr-4": {
+                    "SomehowDigital\\Craft\\ImgProxy\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Thomas Deinhamer",
+                    "email": "code@thasmo.dev",
+                    "homepage": "https://thasmo.com/"
+                }
+            ],
+            "description": "imgproxy integration for Craft CMS.",
+            "homepage": "https://somehow.digital/",
+            "keywords": [
+                "images",
+                "imgproxy",
+                "integration",
+                "plugin",
+                "proxy"
+            ],
+            "support": {
+                "docs": "https://github.com/somehow-digital/craft-imgproxy",
+                "email": "support@somehow.digital",
+                "issues": "https://github.com/somehow-digital/craft-imgproxy/issues",
+                "source": "https://github.com/somehow-digital/craft-imgproxy"
+            },
+            "time": "2026-10-31T21:23:56+00:00",
+            "published-time": "2026-10-31T21:25:49+00:00"
+        },
+        {
             "name": "somehow-digital/craft-lettermint",
             "version": "v3.0.0",
             "source": {
@@ -6176,6 +6241,73 @@
             },
             "time": "2026-03-28T13:31:31+00:00",
             "published-time": "2026-03-28T13:31:56+00:00"
+        },
+        {
+            "name": "somehow-digital/imgproxy",
+            "version": "v1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/somehow-digital/php-imgproxy.git",
+                "reference": "45d302d25c2a29a0d84dcbc950dcb227837ed3dd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/somehow-digital/php-imgproxy/zipball/45d302d25c2a29a0d84dcbc950dcb227837ed3dd",
+                "reference": "45d302d25c2a29a0d84dcbc950dcb227837ed3dd",
+                "shasum": ""
+            },
+            "require": {
+                "ext-openssl": "*",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "deptrac/deptrac": "^4.7",
+                "ergebnis/composer-normalize": "^2.56",
+                "mockery/mockery": "^1.6",
+                "pestphp/pest": "^3.0 || ^4.0 || ^5.0",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "rector/rector": "^2.0",
+                "roave/security-advisories": "dev-latest",
+                "shipmonk/composer-dependency-analyser": "^1.8",
+                "shipmonk/phpstan-rules": "^4.0",
+                "symplify/easy-coding-standard": "^13.0",
+                "tomasvotruba/cognitive-complexity": "^1.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "SomehowDigital\\ImgProxy\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Thomas Deinhamer",
+                    "email": "code@thasmo.dev",
+                    "homepage": "https://thasmo.com/"
+                }
+            ],
+            "description": "imgproxy URL builder for PHP.",
+            "homepage": "https://somehow.digital/",
+            "keywords": [
+                "builder",
+                "images",
+                "imgproxy",
+                "url"
+            ],
+            "support": {
+                "docs": "https://php-imgproxy.somehow-digital.dev",
+                "email": "support@somehow.digital",
+                "issues": "https://github.com/somehow-digital/php-imgproxy/issues",
+                "source": "https://github.com/somehow-digital/php-imgproxy"
+            },
+            "time": "2026-11-16T08:56:59+00:00",
+            "published-time": "2026-11-16T08:58:03+00:00"
         },
         {
             "name": "spomky-labs/aes-key-wrap",

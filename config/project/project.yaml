@@ -1,4 +1,4 @@
-dateModified: 1791634602
+dateModified: 1798374429
 elementSources:
   craft\elements\Entry:
     -
@@ -78,6 +78,14 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 5.6.0.0
+  imgproxy:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+    settings:
+      endpoint: $IMGPROXY_ENDPOINT
+      signatureKey: $IMGPROXY_KEY
+      signatureSalt: $IMGPROXY_SALT
   lettermint:
     edition: standard
     enabled: true
