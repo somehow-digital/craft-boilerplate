@@ -5193,21 +5193,21 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.8.0",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "874b4e62982c541ffeea4dc7227a8965e695462d"
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/874b4e62982c541ffeea4dc7227a8965e695462d",
-                "reference": "874b4e62982c541ffeea4dc7227a8965e695462d",
+                "url": "https://api.github.com/repos/predis/predis/zipball/96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.2 || ^8.0",
-                "psr/http-message": "^1.0|^2.0"
+                "psr/http-message": "^1.1|^2.0"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.3",
@@ -5216,7 +5216,8 @@
                 "phpunit/phpunit": "^8.0 || ^9.6"
             },
             "suggest": {
-                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
+                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)",
+                "open-telemetry/api": "Export client metrics using OpenTelemetry (>=1.1, requires PHP >=8.1)"
             },
             "type": "library",
             "autoload": {
@@ -5244,7 +5245,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.0"
+                "source": "https://github.com/predis/predis/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -5252,8 +5253,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-23T20:38:59+00:00",
-            "published-time": "2026-11-23T20:39:42+00:00"
+            "time": "2026-12-28T18:40:13+00:00",
+            "published-time": "2026-12-28T18:41:27+00:00"
         },
         {
             "name": "psr/clock",
@@ -10411,16 +10412,16 @@
         },
         {
             "name": "yiisoft/yii2-redis",
-            "version": "2.1.3",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-redis.git",
-                "reference": "7f144e8e26303c85edeb4b30653be68ccac2cd02"
+                "reference": "e14f90bd0bdd4ca805f9b596da4707a83100cbac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-redis/zipball/7f144e8e26303c85edeb4b30653be68ccac2cd02",
-                "reference": "7f144e8e26303c85edeb4b30653be68ccac2cd02",
+                "url": "https://api.github.com/repos/yiisoft/yii2-redis/zipball/e14f90bd0bdd4ca805f9b596da4707a83100cbac",
+                "reference": "e14f90bd0bdd4ca805f9b596da4707a83100cbac",
                 "shasum": ""
             },
             "require": {
@@ -10431,7 +10432,7 @@
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.95",
-                "mspirkov/yii2-rector": "^0.2",
+                "mspirkov/yii2-rector": "^1.0",
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "9.*",
@@ -10487,8 +10488,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T09:59:25+00:00",
-            "published-time": "2026-11-20T10:03:01+00:00"
+            "time": "2026-12-30T09:27:40+00:00",
+            "published-time": "2026-12-30T09:39:17+00:00"
         },
         {
             "name": "yiisoft/yii2-symfonymailer",
