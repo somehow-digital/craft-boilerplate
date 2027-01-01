@@ -29,3 +29,4 @@ imagick
 imgproxy
 filesize
 GPCS
+tinypool
